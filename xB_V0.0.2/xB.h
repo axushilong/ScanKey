@@ -26,7 +26,7 @@ extern "C"{
 typedef uint16_t uxWide_t;
 
 // enum {
-//     eXBEnentIdel   = 0;
+//     eXBEventIdel   = 0;
 //     eXBEventClick  = 1,/*  */
 //     eXBEventLong   = 2,
 //     eXBEventHold   = 3,
@@ -41,7 +41,7 @@ typedef uint16_t uxWide_t;
 //     eXBEventError  = 0xff
 // };
 
-#define DE_XBEnentIdel    (0)
+#define DE_XBEventIdel    (0)
 #define DE_XBEventClick   (1)
 #define DE_XBEventLong    (2)
 #define DE_XBEventHold    (3)
@@ -74,12 +74,12 @@ typedef struct {
 
     // const uint8_t *pucCap;       // 能力表 (可为NULL=全部支持多击)
     // uint8_t ucCapSize;           // 能力表大小
-    uxWide_t uxCapNoMultiClick;  // 配置按键不支持多击
-    uxWide_t uxCapOnlyClick;     // 配置按键只支持单击，只支持单击，肯定就不支持多击
+    uxWide_t uxCapOnlyClick;     // 配置按键只支持单击，只支持单击（长按、Hold和多击），肯定就不支持多击
+    uxWide_t uxCapNoMultiClick;  // 配置按键不支持多击，支持单击、长按、Hold，不支持多击
 
     puxFuncReadTypes puxReadVal; // 读原始按键值回调 (必须)
     // pvFuncInitTypes  pvInit;     // GPIO初始化回调   (可为NULL)
-    pvFuncEventHandlerTypes pvEventHandler; // 定时器注册回调   (必须)
+    pvFuncEventHandlerTypes pvEventHandler; // 注册回调   (必须)
 } stXBCfgTypes;
 
 typedef struct {

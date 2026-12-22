@@ -36,7 +36,7 @@ extern "C"{
 
 typedef uint16_t uxWide_t;/*按键编排到的内存，根据实际需求决定是8位、16位还是32位*/
 
-#define DE_XBEnentIdel   (0)
+#define DE_XBEventIdel   (0)
 #define DE_XBEventClick  (1)
 #define DE_XBEventLong   (2)
 #define DE_XBEventHold   (3)
@@ -128,7 +128,7 @@ typedef void (*pvFuncEventHandlerTypes)(uxWide_t uxXBVal, uint8_t ucEvent, uint8
 参数说明：
 uxXBVal：按键值，表示当前按键状态，按键0到7分别对应位0到7，按下对应的位为1，释放对应的位为0。
 ucEvent：按键事件，只有ucClickCnt==1时，多击时，次参数无参考意义，取值范围如下：
-- DE_XBEnentIdel：按键空闲
+- DE_XBEventIdel：按键空闲
 - DE_XBEventClick：单击
 - DE_XBEventLong：长按
 - DE_XBEventHold：Hold

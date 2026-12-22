@@ -24,7 +24,7 @@ extern "C"{
 typedef uint16_t uxWide_t;
 
 // enum {
-//     eXBEnentIdel   = 0;
+//     eXBEventIdel   = 0;
 //     eXBEventClick  = 1,/*  */
 //     eXBEventLong   = 2,
 //     eXBEventHold   = 3,
@@ -39,7 +39,7 @@ typedef uint16_t uxWide_t;
 //     eXBEventError  = 0xff
 // };
 
-#define DE_XBEnentIdel   (0)
+#define DE_XBEventIdel   (0)
 #define DE_XBEventClick  (1)
 #define DE_XBEventLong   (2)
 #define DE_XBEventHold   (3)

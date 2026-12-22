@@ -113,7 +113,7 @@ void vXB(stXBTypes * pstXB){
         }
         if(pstXB->ucReleasCnt == 254){// pstXBCfg->ucClickDelayTime + pstXBCfg->ucHoldTime){ //保持松开超过一定时间，上报按键空闲事件
             pstXB->ucReleasCnt++;
-            uiEvent = DE_XBEnentIdel; // 进入空闲状态
+            uiEvent = DE_XBEventIdel; // 进入空闲状态
             printf("xBEventNotify-%d: keyVal=%d, event=%d, clickCnt=%d\n", __LINE__, pstXB->uxNotifyValue, uiEvent, pstXB->ucClickCnt);
             goto _LabelXBEventNotify;
         }
