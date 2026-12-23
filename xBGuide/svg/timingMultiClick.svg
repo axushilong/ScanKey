@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 580" width="900" height="580" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',Arial,sans-serif">
+  <rect x="0" y="0" width="900" height="580" fill="#ffffff"/>
+
+  <text x="450" y="28" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f2d3d">支持多击的按键：单击 / 长按 / 双击 的实测时序</text>
+  <text x="450" y="50" text-anchor="middle" font-size="12" fill="#64748b">横向 1 小格 = 1 拍 = 10ms；参数 ucFilterTime=3、usLongTime=75、ucClickDelayTime=20（实测数据）</text>
+
+  <!-- 竖向时间网格：每 10 拍一条 -->
+  <g stroke="#f1f5f9" stroke-width="1">
+    <line x1="200" y1="70" x2="200" y2="560"/>
+    <line x1="250" y1="70" x2="250" y2="560"/>
+    <line x1="300" y1="70" x2="300" y2="560"/>
+    <line x1="350" y1="70" x2="350" y2="560"/>
+    <line x1="400" y1="70" x2="400" y2="560"/>
+    <line x1="450" y1="70" x2="450" y2="560"/>
+    <line x1="500" y1="70" x2="500" y2="560"/>
+    <line x1="550" y1="70" x2="550" y2="560"/>
+    <line x1="600" y1="70" x2="600" y2="560"/>
+    <line x1="650" y1="70" x2="650" y2="560"/>
+    <line x1="700" y1="70" x2="700" y2="560"/>
+    <line x1="750" y1="70" x2="750" y2="560"/>
+    <line x1="800" y1="70" x2="800" y2="560"/>
+    <line x1="850" y1="70" x2="850" y2="560"/>
+  </g>
+  <text x="142" y="62" text-anchor="end" font-size="10.5" fill="#94a3b8">每格 10 拍 = 100ms</text>
+
+  <!-- 场景 1：单击 -->
+  <text x="20" y="90" font-size="13.5" font-weight="bold" fill="#1d4ed8">① 单击（短按 100ms）</text>
+  <text x="140" y="112" text-anchor="end" font-size="11" fill="#64748b">按键</text>
+  <polyline points="150,136 150,112 200,112 200,136 340,136" fill="none" stroke="#3b82f6" stroke-width="2.4"/>
+  <text x="158" y="106" font-size="10.5" fill="#3b82f6">按下</text>
+  <text x="206" y="152" font-size="10.5" fill="#64748b">松开</text>
+  <line x1="310" y1="136" x2="310" y2="164" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <rect x="246" y="164" width="128" height="28" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="310" y="183" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">Click  clickCnt=1</text>
+  <text x="20" y="218" font-size="11.5" fill="#475569">按下约 40ms 确认；松手同样要消抖；随后 ucClickDelayTime 计时约 19 拍，期间没有新的按下就上报 Click。</text>
+
+  <line x1="20" y1="236" x2="880" y2="236" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="5 4"/>
+
+  <!-- 场景 2：长按 -->
+  <text x="20" y="258" font-size="13.5" font-weight="bold" fill="#1d4ed8">② 长按 1 秒（100 拍）：先 Long，松手后 Up</text>
+  <text x="140" y="280" text-anchor="end" font-size="11" fill="#64748b">按键</text>
+  <polyline points="150,304 150,280 650,280 650,304 780,304" fill="none" stroke="#3b82f6" stroke-width="2.4"/>
+  <text x="158" y="274" font-size="10.5" fill="#3b82f6">按下</text>
+  <text x="656" y="320" font-size="10.5" fill="#64748b">松开</text>
+  <line x1="540" y1="280" x2="540" y2="332" stroke="#d97706" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <rect x="476" y="332" width="128" height="28" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="540" y="351" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">Long  clickCnt=1</text>
+  <line x1="760" y1="304" x2="760" y2="332" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <rect x="696" y="332" width="128" height="28" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="760" y="351" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">Up  clickCnt=1</text>
+  <text x="20" y="386" font-size="11.5" fill="#475569">usPressCnt 到 75 拍（750ms）那一拍立即上报 Long；支持多击的键没有 Hold；松手约 220ms 后上报 Up。</text>
+
+  <line x1="20" y1="404" x2="880" y2="404" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="5 4"/>
+
+  <!-- 场景 3：双击 -->
+  <text x="20" y="426" font-size="13.5" font-weight="bold" fill="#1d4ed8">③ 双击（两次短按）：松手后延迟上报 Multi</text>
+  <text x="140" y="448" text-anchor="end" font-size="11" fill="#64748b">按键</text>
+  <polyline points="150,472 150,448 200,448 200,472 225,472 225,448 275,448 275,472 460,472" fill="none" stroke="#3b82f6" stroke-width="2.4"/>
+  <text x="158" y="442" font-size="10.5" fill="#3b82f6">第 1 击</text>
+  <text x="233" y="442" font-size="10.5" fill="#3b82f6">第 2 击</text>
+  <text x="281" y="488" font-size="10.5" fill="#64748b">松开</text>
+  <line x1="385" y1="472" x2="385" y2="500" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <rect x="305" y="500" width="160" height="42" rx="6" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="385" y="517" text-anchor="middle" font-size="11" font-weight="bold" fill="#5b21b6">Multi  clickCnt=2</text>
+  <text x="385" y="533" text-anchor="middle" font-size="10.5" fill="#5b21b6">longMask=0x00</text>
+  <text x="20" y="562" font-size="11.5" fill="#475569">两击之间松开必须小于 ucClickDelayTime 才能连击；第 2 击若按住到 750ms 只置长击位，最终一起上报。</text>
+</svg>

@@ -1,0 +1,157 @@
+DE_OnlyClickForComb is NOT defined
+
+===== Scene A: default cfg, multi-click key 0x0001 =====
+  [step  256] EVENT keyVal=0x0000 event=0 clickCnt=0
+-- A1: single short click: press 15 ticks, release 40 ticks --
+  [step  337] EVENT keyVal=0x0001 event=1 clickCnt=1
+-- A2: double click: press 10, release 5, press 10, release 40 --
+  [step  402] EVENT keyVal=0x0001 event=0 clickCnt=2
+-- A3: triple click, 2nd is long: press10, rel5, press90, rel5, press10, rel40 --
+  [step  562] EVENT keyVal=0x0001 event=2 clickCnt=3
+-- A4: single long press: press 100, release 40 --
+  [step  658] EVENT keyVal=0x0001 event=2 clickCnt=1
+  [step  702] EVENT keyVal=0x0001 event=4 clickCnt=1
+-- A5: 8 clicks (max): press5/rel5 x8, release 40 --
+  [step  799] EVENT keyVal=0x0001 event=0 clickCnt=8
+
+===== Scene B: no-multi-click key 0x0002 =====
+  [step  256] EVENT keyVal=0x0000 event=0 clickCnt=0
+-- B1: short press 20, release 30 --
+  [step  324] EVENT keyVal=0x0002 event=1 clickCnt=1
+-- B2: long hold 130, release 30 --
+  [step  428] EVENT keyVal=0x0002 event=2 clickCnt=1
+  [step  443] EVENT keyVal=0x0002 event=3 clickCnt=0
+  [step  458] EVENT keyVal=0x0002 event=3 clickCnt=0
+  [step  473] EVENT keyVal=0x0002 event=3 clickCnt=0
+  [step  484] EVENT keyVal=0x0002 event=4 clickCnt=0
+
+===== Scene C: only-click key 0x0004 =====
+  [step  256] EVENT keyVal=0x0000 event=0 clickCnt=0
+-- C1: press 15, release 25 --
+  [step  304] EVENT keyVal=0x0004 event=1 clickCnt=1
+  [step  319] EVENT keyVal=0x0004 event=4 clickCnt=0
+
+===== Scene D: combo key 0x0005 = 0x0001|0x0004 =====
+  [step  256] EVENT keyVal=0x0000 event=0 clickCnt=0
+-- D1: combo held together 15, release 30 --
+  [step  337] EVENT keyVal=0x0005 event=1 clickCnt=1
+-- D2: combo long press 100, release 30 --
+  [step  423] EVENT keyVal=0x0005 event=2 clickCnt=1
+  [step  467] EVENT keyVal=0x0005 event=4 clickCnt=1
+-- D3: key 0x0001 first then 0x0005 (staggered press) --
+  [step  489] EVENT keyVal=0x0001 event=1 clickCnt=1
+  [step  517] EVENT keyVal=0x0005 event=1 clickCnt=1
+
+===== Scene E: slide 0x0001 -> 0x0003 -> release =====
+  [step  256] EVENT keyVal=0x0000 event=0 clickCnt=0
+-- E1: press 0x0001 for 20 ticks, then 0x0003 for 20 ticks, release 30 --
+  [step  324] EVENT keyVal=0x0001 event=1 clickCnt=1
+  [step  362] EVENT keyVal=0x0003 event=1 clickCnt=1
+-- E2: press 0x0001 for 20 ticks, then 0x0002 for 20 ticks, release 30 --
+  [step  394] EVENT keyVal=0x0001 event=1 clickCnt=1
+  [step  432] EVENT keyVal=0x0002 event=1 clickCnt=1
+
+===== Scene F: power on, no key pressed, observe first Idel =====
+-- F1: idle 300 ticks from reset --
+  [step  256] EVENT keyVal=0x0000 event=0 clickCnt=0
+
+===== Scene G1: ucClickCntMax=0 (clamp to 2), double click =====
+  [step  256] EVENT keyVal=0x0000 event=0 clickCnt=0
+-- G1: double click: press10, rel5, press10, rel40 --
+  [step  329] EVENT keyVal=0x0001 event=0 clickCnt=2
+
+===== Scene G2: ucClickCntMax=1 (clamp to 2), double click =====
+  [step  256] EVENT keyVal=0x0000 event=0 clickCnt=0
+-- G2: double click: press10, rel5, press10, rel40 --
+  [step  329] EVENT keyVal=0x0001 event=0 clickCnt=2
+
+===== Scene G3: ucClickCntMax=9 (clamp to 8), 8 clicks =====
+  [step  256] EVENT keyVal=0x0000 event=0 clickCnt=0
+-- G3: 8 clicks: press5/rel5 x8, rel40 --
+  [step  379] EVENT keyVal=0x0001 event=0 clickCnt=8
+
+===== Scene G4: ucClickDelayTime=255 (clamp to 253), single click =====
+  [step  256] EVENT keyVal=0x0000 event=0 clickCnt=0
+-- G4: single click: press10, rel300 --
+  [step  565] EVENT keyVal=0x0001 event=1 clickCnt=1
+  [step  566] EVENT keyVal=0x0001 event=0 clickCnt=0
+
+===== Scene G5: ucHoldTime=0 (clamp to 1), NoMultiClick key 0x0002 =====
+  [step  256] EVENT keyVal=0x0000 event=0 clickCnt=0
+-- G5: press 70 ticks, release 10 ticks --
+  [step  363] EVENT keyVal=0x0002 event=2 clickCnt=1
+  [step  364] EVENT keyVal=0x0002 event=3 clickCnt=0
+  [step  365] EVENT keyVal=0x0002 event=3 clickCnt=0
+  [step  366] EVENT keyVal=0x0002 event=3 clickCnt=0
+  [step  367] EVENT keyVal=0x0002 event=3 clickCnt=0
+  [step  368] EVENT keyVal=0x0002 event=3 clickCnt=0
+  [step  369] EVENT keyVal=0x0002 event=3 clickCnt=0
+  [step  374] EVENT keyVal=0x0002 event=4 clickCnt=0
+
+===== Scene H1: min config (filter0 long2 hold1 delay0 max2) =====
+  [step  253] EVENT keyVal=0x0000 event=0 clickCnt=0
+-- H1a: single click: press5 rel20 --
+  [step  302] EVENT keyVal=0x0001 event=2 clickCnt=1
+  [step  306] EVENT keyVal=0x0001 event=4 clickCnt=1
+-- H1b: double click: press3 rel3 press3 rel20 --
+  [step  327] EVENT keyVal=0x0001 event=2 clickCnt=1
+  [step  329] EVENT keyVal=0x0001 event=4 clickCnt=1
+  [step  333] EVENT keyVal=0x0001 event=2 clickCnt=1
+  [step  335] EVENT keyVal=0x0001 event=4 clickCnt=1
+-- H1c: long press: press20 rel20 --
+  [step  356] EVENT keyVal=0x0001 event=2 clickCnt=1
+  [step  375] EVENT keyVal=0x0001 event=4 clickCnt=1
+
+===== Scene H2: NoMultiClick key, filter0 long2 hold1 =====
+  [step  253] EVENT keyVal=0x0000 event=0 clickCnt=0
+-- H2: press10 rel20 --
+  [step  302] EVENT keyVal=0x0002 event=2 clickCnt=1
+  [step  303] EVENT keyVal=0x0002 event=3 clickCnt=0
+  [step  304] EVENT keyVal=0x0002 event=3 clickCnt=0
+  [step  305] EVENT keyVal=0x0002 event=3 clickCnt=0
+  [step  306] EVENT keyVal=0x0002 event=3 clickCnt=0
+  [step  307] EVENT keyVal=0x0002 event=3 clickCnt=0
+  [step  308] EVENT keyVal=0x0002 event=3 clickCnt=0
+  [step  309] EVENT keyVal=0x0002 event=3 clickCnt=0
+  [step  311] EVENT keyVal=0x0002 event=4 clickCnt=0
+
+===== Scene H3: ucClickCntMax=2, triple click =====
+  [step  256] EVENT keyVal=0x0000 event=0 clickCnt=0
+-- H3: press10 rel5 x3, rel40 --
+  [step  329] EVENT keyVal=0x0001 event=0 clickCnt=2
+  [step  362] EVENT keyVal=0x0001 event=1 clickCnt=1
+
+===== Scene H4: slide 0x0001 -> 0x0003 -> 0x0001 -> release =====
+  [step  256] EVENT keyVal=0x0000 event=0 clickCnt=0
+-- H4: press 0x0001 15, 0x0003 15, 0x0001 15, release 30 --
+  [step  319] EVENT keyVal=0x0001 event=1 clickCnt=1
+  [step  334] EVENT keyVal=0x0003 event=1 clickCnt=1
+  [step  367] EVENT keyVal=0x0001 event=1 clickCnt=1
+
+===== Scene H5: 0x0003 -> 0x0001 -> release =====
+  [step  256] EVENT keyVal=0x0000 event=0 clickCnt=0
+-- H5: press 0x0003 10, 0x0001 10, release 30 --
+  [step  314] EVENT keyVal=0x0003 event=1 clickCnt=1
+  [step  342] EVENT keyVal=0x0001 event=1 clickCnt=1
+
+===== Scene H6: bounce 0x0001/0 every tick x60, then idle =====
+-- H6: bounce --
+  [step  316] EVENT keyVal=0x0000 event=0 clickCnt=0
+
+===== Scene H7: click -> idle -> click again =====
+  [step  256] EVENT keyVal=0x0000 event=0 clickCnt=0
+-- H7: press10, release300, press10, release40 --
+  [step  332] EVENT keyVal=0x0001 event=1 clickCnt=1
+  [step  566] EVENT keyVal=0x0001 event=0 clickCnt=0
+  [step  642] EVENT keyVal=0x0001 event=1 clickCnt=1
+
+===== Scene H8: usLongTime=0 (clamp to 2), multi-click key =====
+  [step  256] EVENT keyVal=0x0000 event=0 clickCnt=0
+-- H8: press 12 ticks, release 30 ticks --
+  [step  305] EVENT keyVal=0x0001 event=2 clickCnt=1
+  [step  334] EVENT keyVal=0x0001 event=4 clickCnt=1
+
+===== Scene H9: hold 0x0001 for 66000 ticks (usPressCnt uint16 wrap) =====
+  [step  256] EVENT keyVal=0x0000 event=0 clickCnt=0
+-- H9: hold 66000 ticks --
+  [step  378] EVENT keyVal=0x0001 event=2 clickCnt=1

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" width="900" height="450" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',Arial,sans-serif">
+  <rect x="0" y="0" width="900" height="450" fill="#ffffff"/>
+
+  <text x="450" y="28" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f2d3d">不支持多击的按键（uxCapNoMultiClick）：单击 / 长按 / Hold 实测时序</text>
+  <text x="450" y="50" text-anchor="middle" font-size="12" fill="#64748b">横向 1 格 = 1 拍 = 10ms；ucFilterTime=3、usLongTime=60（600ms）、ucHoldTime=10（100ms）</text>
+
+  <g stroke="#f1f5f9" stroke-width="1">
+    <line x1="200" y1="70" x2="200" y2="400"/>
+    <line x1="250" y1="70" x2="250" y2="400"/>
+    <line x1="300" y1="70" x2="300" y2="400"/>
+    <line x1="350" y1="70" x2="350" y2="400"/>
+    <line x1="400" y1="70" x2="400" y2="400"/>
+    <line x1="450" y1="70" x2="450" y2="400"/>
+    <line x1="500" y1="70" x2="500" y2="400"/>
+    <line x1="550" y1="70" x2="550" y2="400"/>
+    <line x1="600" y1="70" x2="600" y2="400"/>
+    <line x1="650" y1="70" x2="650" y2="400"/>
+    <line x1="700" y1="70" x2="700" y2="400"/>
+    <line x1="750" y1="70" x2="750" y2="400"/>
+    <line x1="800" y1="70" x2="800" y2="400"/>
+    <line x1="850" y1="70" x2="850" y2="400"/>
+  </g>
+
+  <!-- 场景 1：短按单击 -->
+  <text x="20" y="90" font-size="13.5" font-weight="bold" fill="#1d4ed8">① 短按：松手确认那一拍立即上报 Click</text>
+  <text x="140" y="112" text-anchor="end" font-size="11" fill="#64748b">按键</text>
+  <polyline points="150,136 150,112 210,112 210,136 330,136" fill="none" stroke="#3b82f6" stroke-width="2.4"/>
+  <text x="158" y="106" font-size="10.5" fill="#3b82f6">按下 12 拍</text>
+  <text x="216" y="152" font-size="10.5" fill="#64748b">松开</text>
+  <line x1="230" y1="136" x2="230" y2="164" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <rect x="170" y="164" width="120" height="28" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="230" y="183" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">Click  clickCnt=1</text>
+  <text x="20" y="216" font-size="11.5" fill="#475569">按下期间没有任何事件；松手（消抖 5 拍后确认）立即上报 Click，不走 ucClickDelayTime 延迟，也不会有多击。</text>
+
+  <line x1="20" y1="234" x2="880" y2="234" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="5 4"/>
+
+  <!-- 场景 2：长按 + Hold + 松开 -->
+  <text x="20" y="258" font-size="13.5" font-weight="bold" fill="#1d4ed8">② 长按 110 拍：Long → Hold 周期连发 → 松手立即 Up</text>
+  <text x="140" y="280" text-anchor="end" font-size="11" fill="#64748b">按键</text>
+  <polyline points="150,304 150,280 700,280 700,304 790,304" fill="none" stroke="#3b82f6" stroke-width="2.4"/>
+  <text x="158" y="274" font-size="10.5" fill="#3b82f6">按下</text>
+  <text x="706" y="320" font-size="10.5" fill="#64748b">松开</text>
+
+  <!-- Long -->
+  <line x1="465" y1="280" x2="465" y2="330" stroke="#d97706" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <rect x="405" y="332" width="120" height="28" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="465" y="351" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">Long  clickCnt=1</text>
+
+  <!-- Hold 串 -->
+  <line x1="515" y1="304" x2="515" y2="364" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <line x1="565" y1="304" x2="565" y2="364" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <line x1="615" y1="304" x2="615" y2="364" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <line x1="665" y1="304" x2="665" y2="364" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <rect x="470" y="366" width="260" height="30" rx="6" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="600" y="386" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#5b21b6">Hold ×4：每 ucHoldTime（100ms）一次</text>
+
+  <!-- Up -->
+  <line x1="720" y1="304" x2="720" y2="330" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <rect x="660" y="332" width="120" height="28" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="720" y="351" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">Up  clickCnt=0</text>
+
+  <text x="20" y="430" font-size="11.5" fill="#475569">松手时 usPressCnt ≥ usLongTime → 立即上报 Up（长按松开）；否则 → 立即上报 Click。Long 上报后计数已清 0，故后续 Hold 的 clickCnt=0。</text>
+</svg>

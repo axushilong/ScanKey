@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 580" width="900" height="580" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',Arial,sans-serif">
+  <defs>
+    <marker id="arw" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,4 L0,8 z" fill="#64748b"/>
+    </marker>
+    <marker id="arwBlue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,4 L0,8 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arwGreen" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,4 L0,8 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arwOrange" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,4 L0,8 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="580" fill="#ffffff"/>
+  <text x="450" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2d3d">xB 按键模块分层架构与数据流</text>
+  <text x="450" y="54" text-anchor="middle" font-size="13" fill="#64748b">核心层不直接访问硬件：读键值和事件通知都通过两个回调完成</text>
+
+  <!-- 应用层 -->
+  <rect x="50" y="76" width="800" height="84" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="70" y="102" font-size="15" font-weight="bold" fill="#1d4ed8">应用层（你的业务代码）</text>
+  <text x="70" y="126" font-size="13" fill="#1e3a8a">pvEventHandler(uxVal, ucEvent, ucClickCnt)  →  开关机 / 调光 / 模式切换 / 参数设置 ...</text>
+  <text x="70" y="146" font-size="12" fill="#475569">只关心“哪个键、什么事件、几连击”，不需要知道消抖和扫描细节</text>
+
+  <!-- 应用层到核心层：向下调用 -->
+  <line x1="750" y1="160" x2="750" y2="202" stroke="#16a34a" stroke-width="1.8" marker-end="url(#arwGreen)"/>
+  <text x="738" y="186" text-anchor="end" font-size="12" fill="#15803d">每 10ms 调用一次 vXB(&amp;stXB)</text>
+  <!-- 核心层到应用层：向上回调 -->
+  <line x1="160" y1="206" x2="160" y2="164" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arwBlue)"/>
+  <text x="172" y="186" font-size="12" fill="#1d4ed8">事件回调（通知业务层）</text>
+
+  <!-- 核心层 -->
+  <rect x="50" y="206" width="800" height="190" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="70" y="232" font-size="15" font-weight="bold" fill="#15803d">核心层  xB.c / xB.h（纯 C，零硬件依赖，只 include xB.h）</text>
+
+  <!-- 四个处理阶段 -->
+  <rect x="70" y="248" width="170" height="96" rx="8" fill="#ffffff" stroke="#86efac"/>
+  <text x="82" y="272" font-size="13.5" font-weight="bold" fill="#166534">① 消抖</text>
+  <text x="82" y="294" font-size="12" fill="#334155">uxFilterValue 先记录新值</text>
+  <text x="82" y="312" font-size="12" fill="#334155">再连续 ucFilterTime 次</text>
+  <text x="82" y="330" font-size="12" fill="#334155">采样相同才判定稳定</text>
+
+  <rect x="260" y="248" width="170" height="96" rx="8" fill="#ffffff" stroke="#86efac"/>
+  <text x="272" y="272" font-size="13.5" font-weight="bold" fill="#166534">② 事件检测</text>
+  <text x="272" y="294" font-size="12" fill="#334155">键值相对上次变化时</text>
+  <text x="272" y="312" font-size="12" fill="#334155">分“松开开始 / 按下开始”</text>
+  <text x="272" y="330" font-size="12" fill="#334155">进入对应分支</text>
+
+  <rect x="450" y="248" width="170" height="96" rx="8" fill="#ffffff" stroke="#86efac"/>
+  <text x="462" y="272" font-size="13.5" font-weight="bold" fill="#166534">③ 状态保持</text>
+  <text x="462" y="294" font-size="12" fill="#334155">按住：Long / Hold</text>
+  <text x="462" y="312" font-size="12" fill="#334155">松开：多击延迟 / Idel</text>
+  <text x="462" y="330" font-size="12" fill="#334155">长击用位掩码记录</text>
+
+  <rect x="640" y="248" width="170" height="96" rx="8" fill="#ffffff" stroke="#86efac"/>
+  <text x="652" y="272" font-size="13.5" font-weight="bold" fill="#166534">④ 事件通知</text>
+  <text x="652" y="294" font-size="12" fill="#334155">调用 pvEventHandler</text>
+  <text x="652" y="312" font-size="12" fill="#334155">清 ucClickCnt 与</text>
+  <text x="652" y="330" font-size="12" fill="#334155">ucMultiClickEvent</text>
+
+  <!-- 子块之间的箭头 -->
+  <line x1="241" y1="296" x2="257" y2="296" stroke="#64748b" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="431" y1="296" x2="447" y2="296" stroke="#64748b" stroke-width="1.6" marker-end="url(#arw)"/>
+  <line x1="621" y1="296" x2="637" y2="296" stroke="#64748b" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <text x="70" y="368" font-size="12" fill="#166534">stXBCfgTypes（只读配置）：阈值参数 + uxCapOnlyClick / uxCapNoMultiClick 能力掩码 + 两个回调</text>
+  <text x="70" y="386" font-size="12" fill="#166534">stXBTypes（运行状态）：消抖计数、按下计数、松开计数、连击次数、长击位掩码、最近键值</text>
+
+  <!-- 端口层到核心层：向上读值 -->
+  <line x1="160" y1="446" x2="160" y2="400" stroke="#d97706" stroke-width="1.8" marker-end="url(#arwOrange)"/>
+  <text x="172" y="428" font-size="12" fill="#b45309">uxCurVal = puxReadVal()（每拍读一次原始键值）</text>
+
+  <!-- 端口层 -->
+  <rect x="50" y="446" width="800" height="96" rx="10" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="70" y="472" font-size="15" font-weight="bold" fill="#b45309">端口层（硬件适配，自己实现）</text>
+  <text x="70" y="496" font-size="13" fill="#92400e">puxReadVal() 返回按键位掩码：单键占 1 个 bit，组合键占多个 bit</text>
+  <text x="70" y="518" font-size="12" fill="#78350f">例：STM32 用 HAL_GPIO_ReadPin 拼位掩码；PC 上用软件注入键值做模拟</text>
+
+  <text x="450" y="566" text-anchor="middle" font-size="12" fill="#64748b">换 MCU 只需重写端口层的读函数，核心层和业务回调不需要改动</text>
+</svg>

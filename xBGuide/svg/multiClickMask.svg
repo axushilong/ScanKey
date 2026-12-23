@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',Arial,sans-serif">
+  <rect x="0" y="0" width="900" height="520" fill="#ffffff"/>
+
+  <text x="450" y="28" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f2d3d">回调参数怎么读：ucClickCnt 与 ucEvent 的编码规则</text>
+  <text x="450" y="50" text-anchor="middle" font-size="12" fill="#64748b">单次按压与连续多击共用同一个回调，靠 ucClickCnt 区分 ucEvent 的含义</text>
+
+  <rect x="40" y="66" width="410" height="56" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="56" y="86" font-size="11" fill="#64748b">回调签名</text>
+  <text x="56" y="108" font-size="13" fill="#0f172a" font-family="Consolas,'Courier New',monospace">pvEventHandler(uxVal, ucEvent, ucClickCnt)</text>
+
+  <rect x="460" y="66" width="400" height="56" rx="8" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="476" y="86" font-size="12" fill="#1e3a8a">ucClickCnt == 1：ucEvent 是事件码 Click(1)/Long(2)/Hold(3)/Up(4)</text>
+  <text x="476" y="108" font-size="12" font-weight="bold" fill="#1d4ed8">ucClickCnt ≥ 2：ucEvent 是长击位掩码，bit(N-1) = 第 N 击是长击</text>
+
+  <text x="450" y="148" text-anchor="middle" font-size="12.5" fill="#334155">ucEvent 的 8 个 bit（ucClickCntMax 不要超过 8，否则位掩码放不下）</text>
+
+  <!-- 8 位 bit 条，bit7 在左，bit0 在右 -->
+  <g>
+    <rect x="270" y="160" width="60" height="44" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="330" y="160" width="60" height="44" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="390" y="160" width="60" height="44" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="450" y="160" width="60" height="44" fill="#f8fafc" stroke="#cbd5e1"/>
+    <rect x="510" y="160" width="60" height="44" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="570" y="160" width="60" height="44" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="630" y="160" width="60" height="44" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="690" y="160" width="60" height="44" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.5"/>
+  </g>
+  <g font-size="12" fill="#64748b" text-anchor="middle">
+    <text x="300" y="222">bit7</text>
+    <text x="360" y="222">bit6</text>
+    <text x="420" y="222">bit5</text>
+    <text x="480" y="222">bit4</text>
+    <text x="540" y="222">bit3</text>
+    <text x="600" y="222">bit2</text>
+    <text x="660" y="222">bit1</text>
+    <text x="720" y="222">bit0</text>
+  </g>
+  <g font-size="10.5" fill="#64748b" text-anchor="middle">
+    <text x="450" y="242">bit4~bit7：第 5~8 击</text>
+    <text x="540" y="242">第 4 击</text>
+    <text x="600" y="242" fill="#1d4ed8">第 3 击</text>
+    <text x="660" y="242" fill="#1d4ed8">第 2 击</text>
+    <text x="720" y="242" fill="#1d4ed8">第 1 击</text>
+  </g>
+
+  <!-- 三击表格 -->
+  <text x="56" y="282" font-size="11.5" font-weight="bold" fill="#334155">ucClickCnt = 3 时的 6 种典型情况</text>
+  <text x="343" y="282" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#334155">bit2</text>
+  <text x="379" y="282" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#334155">bit1</text>
+  <text x="415" y="282" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#334155">bit0</text>
+  <text x="500" y="282" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#334155">ucEvent</text>
+  <line x1="48" y1="290" x2="620" y2="290" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- 行 1 -->
+  <text x="56" y="314" font-size="12" fill="#334155">3 击，全部短击</text>
+  <rect x="330" y="296" width="26" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="343" y="311" text-anchor="middle" font-size="11" fill="#94a3b8">0</text>
+  <rect x="366" y="296" width="26" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="379" y="311" text-anchor="middle" font-size="11" fill="#94a3b8">0</text>
+  <rect x="402" y="296" width="26" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="415" y="311" text-anchor="middle" font-size="11" fill="#94a3b8">0</text>
+  <text x="500" y="314" text-anchor="middle" font-size="12" font-weight="bold" fill="#334155">0x00</text>
+
+  <!-- 行 2 -->
+  <text x="56" y="342" font-size="12" fill="#334155">3 击，第 1 击是长击</text>
+  <rect x="330" y="324" width="26" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="343" y="339" text-anchor="middle" font-size="11" fill="#94a3b8">0</text>
+  <rect x="366" y="324" width="26" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="379" y="339" text-anchor="middle" font-size="11" fill="#94a3b8">0</text>
+  <rect x="402" y="324" width="26" height="22" rx="4" fill="#dcfce7" stroke="#16a34a"/><text x="415" y="339" text-anchor="middle" font-size="11" fill="#166534">1</text>
+  <text x="500" y="342" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">0x01</text>
+
+  <!-- 行 3 -->
+  <text x="56" y="370" font-size="12" fill="#334155">3 击，第 2 击是长击</text>
+  <rect x="330" y="352" width="26" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="343" y="367" text-anchor="middle" font-size="11" fill="#94a3b8">0</text>
+  <rect x="366" y="352" width="26" height="22" rx="4" fill="#dcfce7" stroke="#16a34a"/><text x="379" y="367" text-anchor="middle" font-size="11" fill="#166534">1</text>
+  <rect x="402" y="352" width="26" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="415" y="367" text-anchor="middle" font-size="11" fill="#94a3b8">0</text>
+  <text x="500" y="370" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">0x02</text>
+
+  <!-- 行 4 -->
+  <text x="56" y="398" font-size="12" fill="#334155">3 击，第 3 击是长击</text>
+  <rect x="330" y="380" width="26" height="22" rx="4" fill="#dcfce7" stroke="#16a34a"/><text x="343" y="395" text-anchor="middle" font-size="11" fill="#166534">1</text>
+  <rect x="366" y="380" width="26" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="379" y="395" text-anchor="middle" font-size="11" fill="#94a3b8">0</text>
+  <rect x="402" y="380" width="26" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="415" y="395" text-anchor="middle" font-size="11" fill="#94a3b8">0</text>
+  <text x="500" y="398" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">0x04</text>
+
+  <!-- 行 5 -->
+  <text x="56" y="426" font-size="12" fill="#334155">3 击，第 1、3 击是长击</text>
+  <rect x="330" y="408" width="26" height="22" rx="4" fill="#dcfce7" stroke="#16a34a"/><text x="343" y="423" text-anchor="middle" font-size="11" fill="#166534">1</text>
+  <rect x="366" y="408" width="26" height="22" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/><text x="379" y="423" text-anchor="middle" font-size="11" fill="#94a3b8">0</text>
+  <rect x="402" y="408" width="26" height="22" rx="4" fill="#dcfce7" stroke="#16a34a"/><text x="415" y="423" text-anchor="middle" font-size="11" fill="#166534">1</text>
+  <text x="500" y="426" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">0x05</text>
+
+  <!-- 行 6 -->
+  <text x="56" y="454" font-size="12" fill="#334155">3 击，全部是长击</text>
+  <rect x="330" y="436" width="26" height="22" rx="4" fill="#dcfce7" stroke="#16a34a"/><text x="343" y="451" text-anchor="middle" font-size="11" fill="#166534">1</text>
+  <rect x="366" y="436" width="26" height="22" rx="4" fill="#dcfce7" stroke="#16a34a"/><text x="379" y="451" text-anchor="middle" font-size="11" fill="#166534">1</text>
+  <rect x="402" y="436" width="26" height="22" rx="4" fill="#dcfce7" stroke="#16a34a"/><text x="415" y="451" text-anchor="middle" font-size="11" fill="#166534">1</text>
+  <text x="500" y="454" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">0x07</text>
+
+  <!-- 右侧判断方法 -->
+  <rect x="660" y="296" width="210" height="118" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+  <text x="674" y="318" font-size="11.5" font-weight="bold" fill="#5b21b6">判断第 N 击是否长击</text>
+  <text x="674" y="340" font-size="12" fill="#4c1d95" font-family="Consolas,'Courier New',monospace">(ucEvent &gt;&gt; (N-1)) &amp; 0x01</text>
+  <text x="674" y="362" font-size="11" fill="#4c1d95">例：0x05 的第 3 击是长击</text>
+  <text x="674" y="380" font-size="11" fill="#4c1d95">(0x05 &gt;&gt; 2) &amp; 1 = 1 → 是</text>
+  <text x="674" y="400" font-size="11" fill="#4c1d95">ucClickCnt 表示总击数</text>
+
+  <text x="20" y="496" font-size="11.5" fill="#475569">回调里必须先看 ucClickCnt：≥2 时 ucEvent 是位掩码（0x00 也可能是“多击全部短击”），不能直接和 Click=1 / Long=2 比较。</text>
+</svg>

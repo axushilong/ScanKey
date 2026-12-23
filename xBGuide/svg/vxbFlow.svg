@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 716" width="900" height="716" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',Arial,sans-serif">
+  <defs>
+    <marker id="arw" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,4 L0,8 z" fill="#64748b"/>
+    </marker>
+    <marker id="arwGreen" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,4 L0,8 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arwBlue" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,4 L0,8 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arwOrange" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,4 L0,8 z" fill="#d97706"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="716" fill="#ffffff"/>
+
+  <text x="450" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2d3d">vXB 主流程：一次调用的完整顺序</text>
+  <text x="450" y="50" text-anchor="middle" font-size="12.5" fill="#64748b">每 10ms 调用一次：先消抖，再按“键值是否变化”分流到变化阶段或保持阶段，最后统一上报与收尾</text>
+
+  <!-- 入口 -->
+  <rect x="300" y="64" width="300" height="34" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="450" y="86" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1d4ed8">vXB(stXBTypes * pstXB)　每 10ms 调用一次</text>
+  <line x1="450" y1="98" x2="450" y2="110" stroke="#64748b" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <!-- 读值 -->
+  <rect x="300" y="110" width="300" height="34" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="450" y="132" text-anchor="middle" font-size="13" fill="#0f172a">uxCurVal = puxReadVal()　读取原始键值位掩码</text>
+  <line x1="450" y1="144" x2="450" y2="158" stroke="#64748b" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <!-- 消抖 -->
+  <rect x="270" y="158" width="360" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="450" y="178" text-anchor="middle" font-size="13" font-weight="bold" fill="#92400e">消抖判定：新值需连续 ucFilterTime+2 次采样</text>
+  <text x="450" y="198" text-anchor="middle" font-size="11.5" fill="#78350f">不满足（含首次变化那一拍）→ 直接 return，本拍不做事件检测</text>
+  <line x1="450" y1="210" x2="450" y2="232" stroke="#64748b" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <!-- 判断：键值是否变化 -->
+  <polygon points="300,264 450,232 600,264 450,296" fill="#f1f5f9" stroke="#475569" stroke-width="1.6"/>
+  <text x="450" y="269" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0f172a">uxCurVal != uxLastValue ?</text>
+
+  <!-- 左：否 → 保持阶段 -->
+  <polyline points="300,264 210,264 210,342" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#arwOrange)"/>
+  <text x="296" y="255" text-anchor="end" font-size="12" font-weight="bold" fill="#b45309">否（键值没变）</text>
+
+  <!-- 右：是 → 变化阶段 -->
+  <polyline points="600,264 690,264 690,342" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arwBlue)"/>
+  <text x="606" y="255" font-size="12" font-weight="bold" fill="#1d4ed8">是（键值变化）</text>
+
+  <!-- 左卡片：保持阶段 C/D -->
+  <rect x="40" y="346" width="360" height="180" rx="10" fill="#fff7ed" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="56" y="372" font-size="13.5" font-weight="bold" fill="#b45309">保持阶段（C / D）：键值与上一拍相同</text>
+  <text x="56" y="398" font-size="12.5" font-weight="bold" fill="#92400e">C 保持松开：uxCurVal == 0</text>
+  <text x="70" y="418" font-size="11.5" fill="#78350f">ucReleasCnt++（到 254 停）；== 254 时上报 Idel</text>
+  <text x="70" y="436" font-size="11.5" fill="#78350f">ucClickCnt &gt; 0 且 ucReleasCnt ≥ ucClickDelayTime：</text>
+  <text x="70" y="452" font-size="11.5" fill="#78350f">上报单击 / 多击 / 长击松开（条件见分支图）</text>
+  <text x="56" y="476" font-size="12.5" font-weight="bold" fill="#92400e">D 保持按下：uxCurVal == uxLastValue != 0</text>
+  <text x="70" y="496" font-size="11.5" fill="#78350f">usPressCnt++；NoMultiClick 键：先 Long，再每 ucHoldTime 一次 Hold</text>
+  <text x="70" y="514" font-size="11.5" fill="#78350f">支持多击键：到 Long 只记长击位，仅第 1 击会立即上报 Long</text>
+
+  <!-- 右卡片：变化阶段 A/B -->
+  <rect x="500" y="346" width="360" height="180" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="516" y="372" font-size="13.5" font-weight="bold" fill="#1d4ed8">变化阶段（A / B）：键值刚刚改变</text>
+  <text x="516" y="398" font-size="12.5" font-weight="bold" fill="#1e40af">A 松开开始：uxCurVal == 0（上一拍有键）</text>
+  <text x="530" y="418" font-size="11.5" fill="#1e3a8a">ucReleasCnt = 1；按上一拍键值的类型分流：</text>
+  <text x="530" y="436" font-size="11.5" fill="#1e3a8a">OnlyClick → 立即 Up；NoMultiClick → Up 或 Click</text>
+  <text x="530" y="452" font-size="11.5" fill="#1e3a8a">支持多击 → 满 ucClickCntMax 时立即上报多击</text>
+  <text x="516" y="476" font-size="12.5" font-weight="bold" fill="#1e40af">B 按下开始：uxCurVal != 0（含滑键、组合键）</text>
+  <text x="530" y="496" font-size="11.5" fill="#1e3a8a">usPressCnt = 1；ucClickCnt++；OnlyClick → 立即 Click</text>
+  <text x="530" y="514" font-size="11.5" fill="#1e3a8a">滑到另一个键值：先上报旧键事件，再记录新键</text>
+
+  <!-- 汇合线 -->
+  <polyline points="220,526 220,552 450,552" fill="none" stroke="#64748b" stroke-width="1.6"/>
+  <polyline points="690,526 690,552 450,552" fill="none" stroke="#64748b" stroke-width="1.6"/>
+  <line x1="450" y1="552" x2="450" y2="562" stroke="#64748b" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <!-- 上报节点 -->
+  <rect x="170" y="566" width="560" height="56" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="450" y="588" text-anchor="middle" font-size="13" font-weight="bold" fill="#15803d">上报节点：_LabelXBEventNotify</text>
+  <text x="450" y="610" text-anchor="middle" font-size="11.5" fill="#166534">pvEventHandler(uxNotifyValue, uiEvent, ucClickCnt)；其后清 ucClickCnt = 0、ucMultiClickEvent = 0</text>
+  <line x1="450" y1="622" x2="450" y2="636" stroke="#64748b" stroke-width="1.6" marker-end="url(#arw)"/>
+
+  <!-- 结束 -->
+  <rect x="170" y="636" width="560" height="40" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="450" y="661" text-anchor="middle" font-size="12.5" fill="#0f172a">结束节点 _LabelXBEnd：uxLastValue = uxCurVal，然后函数返回</text>
+
+  <text x="450" y="702" text-anchor="middle" font-size="11.5" fill="#64748b">注：A / B / C / D 四个分支的完整判定与上报条件见《分支详解图》；本图只表示调用顺序与汇合关系。</text>
+</svg>

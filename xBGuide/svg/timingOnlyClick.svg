@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" width="900" height="400" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',Arial,sans-serif">
+  <rect x="0" y="0" width="900" height="400" fill="#ffffff"/>
+
+  <text x="450" y="28" text-anchor="middle" font-size="19" font-weight="bold" fill="#1f2d3d">只支持单击的键 / 开启 DE_OnlyClickForComb 后的组合键</text>
+  <text x="450" y="50" text-anchor="middle" font-size="12" fill="#64748b">事件在“按下确认”和“松开确认”两拍立即上报，没有多击、没有长按、没有 Hold、没有延迟</text>
+
+  <!-- 场景 1 波形 -->
+  <text x="20" y="88" font-size="13.5" font-weight="bold" fill="#1d4ed8">① 只单击键（uxCapOnlyClick 中的单键）或开宏后的组合键</text>
+  <text x="140" y="110" text-anchor="end" font-size="11" fill="#64748b">按键</text>
+  <polyline points="150,134 150,110 300,110 300,134 430,134" fill="none" stroke="#3b82f6" stroke-width="2.4"/>
+  <text x="158" y="104" font-size="10.5" fill="#3b82f6">按下</text>
+  <text x="306" y="150" font-size="10.5" fill="#64748b">松开</text>
+
+  <line x1="170" y1="110" x2="170" y2="160" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <rect x="110" y="162" width="130" height="28" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="175" y="181" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">Click  clickCnt=1</text>
+
+  <line x1="320" y1="134" x2="320" y2="160" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <rect x="260" y="162" width="130" height="28" rx="6" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="325" y="181" text-anchor="middle" font-size="11" font-weight="bold" fill="#075985">Up  clickCnt=0</text>
+
+  <text x="20" y="218" font-size="11.5" fill="#475569">说明：按下消抖确认（约 40ms）后立即上报 Click；松开消抖确认后立即上报 Up。按住多久都不会有 Long / Hold。</text>
+
+  <line x1="20" y1="238" x2="880" y2="238" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="5 4"/>
+
+  <!-- 场景 2 文字说明 -->
+  <text x="20" y="262" font-size="13.5" font-weight="bold" fill="#1d4ed8">② 开启 DE_OnlyClickForComb 后的组合键：同时按与先后按的差别</text>
+  <text x="20" y="288" font-size="11.5" fill="#334155">• 同时按下 KEY1+KEY2（0x0003）：确认那一拍上报 Click(0x0003)，松开确认那一拍上报 Up(0x0003)，长按也只有这两个事件。</text>
+  <text x="20" y="308" font-size="11.5" fill="#334155">• 先后按下（先 KEY1 再加 KEY2）：先上报 Click(0x0001)；键值变成 0x0003 被确认的那一拍会连报 2 条 Click(0x0003)：</text>
+  <text x="20" y="328" font-size="11.5" fill="#334155">　 其中第 1 条来自“先上报旧键”的分支，该分支先把 uxNotifyValue 改成了新键值才回调，所以看起来像重复上报（已知问题）。</text>
+  <text x="20" y="348" font-size="11.5" fill="#334155">• 建议：组合键尽量同时按下；或应用层对同一时间戳的重复事件去重后再执行动作。</text>
+
+  <text x="20" y="382" font-size="11" fill="#94a3b8">（具体输出可运行 examples/exampleComboKey.c 观察，两种按键方式都已写在例程脚本里）</text>
+</svg>

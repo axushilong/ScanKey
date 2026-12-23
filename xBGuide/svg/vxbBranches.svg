@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 800" width="900" height="800" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',Arial,sans-serif">
+  <defs>
+    <marker id="arw" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,4 L0,8 z" fill="#64748b"/>
+    </marker>
+    <marker id="arwG" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,4 L0,8 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arwO" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,4 L0,8 z" fill="#d97706"/>
+    </marker>
+    <marker id="arwB" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L10,4 L0,8 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="900" height="800" fill="#ffffff"/>
+
+  <text x="450" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2d3d">四个分支的详细判定（A / B 变化阶段，C / D 保持阶段）</text>
+  <text x="450" y="50" text-anchor="middle" font-size="12.5" fill="#64748b">“上报”表示跳到 _LabelXBEventNotify：调用 pvEventHandler 后清 ucClickCnt 与 ucMultiClickEvent，再走 _LabelXBEnd</text>
+
+  <line x1="450" y1="70" x2="450" y2="786" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <line x1="12" y1="452" x2="888" y2="452" stroke="#e2e8f0" stroke-width="1.5" stroke-dasharray="6 5"/>
+
+  <!-- ============ A 松开开始 ============ -->
+  <text x="24" y="80" font-size="12.5" font-weight="bold" fill="#b45309">A 松开开始（uxCurVal == 0，上一拍有键）</text>
+  <rect x="25" y="92" width="280" height="30" rx="6" fill="#fff7ed" stroke="#f59e0b"/>
+  <text x="165" y="112" text-anchor="middle" font-size="12" fill="#78350f">ucReleasCnt = 1</text>
+  <line x1="165" y1="122" x2="165" y2="136" stroke="#64748b" stroke-width="1.5" marker-end="url(#arw)"/>
+
+  <polygon points="25,168 165,138 305,168 165,198" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+  <text x="165" y="172" text-anchor="middle" font-size="12" font-weight="bold" fill="#78350f" textLength="226" lengthAdjust="spacingAndGlyphs">ucIsOnlyClick(uxLastValue) ?</text>
+  <line x1="305" y1="168" x2="311" y2="168" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arwG)"/>
+  <rect x="315" y="152" width="132" height="32" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="381" y="172" text-anchor="middle" font-size="11.5" fill="#166534">上报 Up（松开）</text>
+  <line x1="165" y1="198" x2="165" y2="210" stroke="#64748b" stroke-width="1.5" marker-end="url(#arw)"/>
+  <text x="173" y="210" font-size="10.5" fill="#64748b">否</text>
+
+  <polygon points="25,244 165,214 305,244 165,274" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+  <text x="165" y="248" text-anchor="middle" font-size="12" font-weight="bold" fill="#78350f" textLength="244" lengthAdjust="spacingAndGlyphs">DE_IsNoMultiClick(uxLastValue) ?</text>
+  <line x1="305" y1="244" x2="311" y2="244" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arwG)"/>
+  <rect x="315" y="214" width="132" height="60" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="321" y="230" font-size="10" fill="#166534">usPressCnt</text>
+  <text x="321" y="246" font-size="10" fill="#166534">≥ usLongTime → Up</text>
+  <text x="321" y="262" font-size="10" fill="#166534">否则 → Click</text>
+  <line x1="165" y1="274" x2="165" y2="288" stroke="#64748b" stroke-width="1.5" marker-end="url(#arw)"/>
+  <text x="173" y="288" font-size="10.5" fill="#64748b">否</text>
+
+  <polygon points="25,322 165,292 305,322 165,352" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+  <text x="165" y="326" text-anchor="middle" font-size="12" font-weight="bold" fill="#78350f" textLength="230" lengthAdjust="spacingAndGlyphs">ucClickCnt == ucClickCntMax ?</text>
+  <line x1="305" y1="322" x2="311" y2="322" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arwG)"/>
+  <rect x="315" y="294" width="132" height="54" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="321" y="312" font-size="10" fill="#166534">上报多击事件</text>
+  <text x="321" y="330" font-size="10" fill="#166534">ucMultiClickEvent</text>
+  <line x1="165" y1="352" x2="165" y2="368" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arwB)"/>
+  <text x="173" y="366" font-size="10.5" fill="#64748b">否</text>
+  <rect x="25" y="372" width="280" height="44" rx="6" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="165" y="390" text-anchor="middle" font-size="11" fill="#1e3a8a">不 goto，本拍继续向下落入 C（保持松开）</text>
+  <text x="165" y="408" text-anchor="middle" font-size="11" fill="#1e3a8a">按 ReleasCnt / ucClickDelayTime 重新判定</text>
+
+  <!-- ============ B 按下开始 ============ -->
+  <text x="474" y="80" font-size="12.5" font-weight="bold" fill="#1d4ed8">B 按下开始（uxCurVal != 0，且与上一拍键值不同）</text>
+  <rect x="475" y="92" width="280" height="30" rx="6" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="615" y="112" text-anchor="middle" font-size="12" fill="#1e3a8a">usPressCnt = 1</text>
+  <line x1="615" y1="122" x2="615" y2="136" stroke="#64748b" stroke-width="1.5" marker-end="url(#arw)"/>
+
+  <polygon points="475,168 615,138 755,168 615,198" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="615" y="172" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a" textLength="216" lengthAdjust="spacingAndGlyphs">uxCurVal != uxNotifyValue ?</text>
+  <line x1="755" y1="168" x2="763" y2="168" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arwG)"/>
+  <text x="748" y="160" text-anchor="end" font-size="10.5" fill="#64748b">是</text>
+  <rect x="767" y="116" width="122" height="112" rx="6" fill="#f0fdf4" stroke="#16a34a"/>
+  <text x="773" y="132" font-size="10" fill="#166534">若 ucClickCnt &gt; 0 且</text>
+  <text x="773" y="147" font-size="10" fill="#166534">uxNotifyValue ≠ 0：</text>
+  <text x="773" y="163" font-size="10" fill="#166534">① 上报旧键事件</text>
+  <text x="773" y="178" font-size="10" fill="#166534">② 清 ucClickCnt 与</text>
+  <text x="773" y="193" font-size="10" fill="#166534">   ucMultiClickEvent</text>
+  <text x="773" y="208" font-size="10" fill="#166534">③ uxNotifyValue =</text>
+  <text x="773" y="223" font-size="10" fill="#166534">   uxCurVal</text>
+  <line x1="615" y1="198" x2="615" y2="218" stroke="#64748b" stroke-width="1.5" marker-end="url(#arw)"/>
+  <text x="623" y="214" font-size="10.5" fill="#64748b">否</text>
+
+  <rect x="475" y="224" width="280" height="30" rx="6" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="615" y="244" text-anchor="middle" font-size="12" fill="#1e3a8a">ucClickCnt++</text>
+  <line x1="615" y1="254" x2="615" y2="268" stroke="#64748b" stroke-width="1.5" marker-end="url(#arw)"/>
+
+  <polygon points="475,300 615,270 755,300 615,330" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="615" y="304" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a">ucIsOnlyClick(uxCurVal) ?</text>
+  <line x1="755" y1="300" x2="763" y2="300" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arwG)"/>
+  <text x="748" y="292" text-anchor="end" font-size="10.5" fill="#64748b">是</text>
+  <rect x="767" y="266" width="122" height="60" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="773" y="282" font-size="10" fill="#166534">uxNotifyValue =</text>
+  <text x="773" y="297" font-size="10" fill="#166534">uxCurVal</text>
+  <text x="773" y="312" font-size="10" fill="#166534">上报 Click（立即）</text>
+  <line x1="615" y1="330" x2="615" y2="348" stroke="#64748b" stroke-width="1.5" marker-end="url(#arw)"/>
+  <text x="623" y="344" font-size="10.5" fill="#64748b">否</text>
+  <rect x="475" y="352" width="280" height="30" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="615" y="372" text-anchor="middle" font-size="11.5" fill="#334155">goto _LabelXBEnd（本拍不产生事件）</text>
+
+  <!-- ============ C 保持松开 ============ -->
+  <text x="24" y="494" font-size="12.5" font-weight="bold" fill="#b45309">C 保持松开（本拍与上一拍都是 0）</text>
+  <rect x="25" y="506" width="280" height="30" rx="6" fill="#fff7ed" stroke="#f59e0b"/>
+  <text x="165" y="526" text-anchor="middle" font-size="11.5" fill="#78350f">ucReleasCnt++（上限 254，到 255 后不再变）</text>
+  <line x1="165" y1="536" x2="165" y2="552" stroke="#64748b" stroke-width="1.5" marker-end="url(#arw)"/>
+
+  <polygon points="25,582 165,552 305,582 165,612" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+  <text x="165" y="586" text-anchor="middle" font-size="12" font-weight="bold" fill="#78350f">ucReleasCnt == 254 ?</text>
+  <line x1="305" y1="582" x2="311" y2="582" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arwG)"/>
+  <rect x="315" y="566" width="132" height="32" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="381" y="586" text-anchor="middle" font-size="10.5" fill="#166534">上报 Idel（空闲）</text>
+  <line x1="165" y1="612" x2="165" y2="630" stroke="#64748b" stroke-width="1.5" marker-end="url(#arw)"/>
+  <text x="173" y="626" font-size="10.5" fill="#64748b">否</text>
+
+  <polygon points="25,668 165,630 305,668 165,706" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+  <text x="165" y="663" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#78350f" textLength="236" lengthAdjust="spacingAndGlyphs">ucClickCnt &gt; 0 且 ucReleasCnt ≥ ucClickDelayTime</text>
+  <text x="165" y="681" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#78350f" textLength="190" lengthAdjust="spacingAndGlyphs">且 ucClickCnt &lt; ucClickCntMax ?</text>
+  <line x1="305" y1="668" x2="311" y2="668" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arwG)"/>
+  <rect x="315" y="630" width="132" height="80" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="321" y="646" font-size="10" fill="#166534">clicks ≥ 2 →</text>
+  <text x="321" y="661" font-size="10" fill="#166534">  ucMultiClickEvent</text>
+  <text x="321" y="676" font-size="10" fill="#166534">clicks == 1：</text>
+  <text x="321" y="691" font-size="10" fill="#166534">  mask ≠ 0 → Up</text>
+  <text x="321" y="706" font-size="10" fill="#166534">  否则 → Click</text>
+  <line x1="165" y1="706" x2="165" y2="722" stroke="#64748b" stroke-width="1.5" marker-end="url(#arw)"/>
+  <text x="173" y="718" font-size="10.5" fill="#64748b">否</text>
+  <rect x="25" y="726" width="280" height="30" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="165" y="746" text-anchor="middle" font-size="11.5" fill="#334155">goto _LabelXBEnd（本拍不产生事件）</text>
+
+  <!-- ============ D 保持按下 ============ -->
+  <text x="474" y="494" font-size="12.5" font-weight="bold" fill="#1d4ed8">D 保持按下（本拍与上一拍都是同一个非 0 键值）</text>
+  <rect x="475" y="506" width="280" height="30" rx="6" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="615" y="526" text-anchor="middle" font-size="11.5" fill="#1e3a8a">若 ucIsOnlyClick(uxCurVal) → goto End</text>
+  <line x1="615" y1="536" x2="615" y2="548" stroke="#64748b" stroke-width="1.5" marker-end="url(#arw)"/>
+
+  <rect x="475" y="550" width="280" height="30" rx="6" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="615" y="570" text-anchor="middle" font-size="12" fill="#1e3a8a">usPressCnt++</text>
+  <line x1="615" y1="580" x2="615" y2="594" stroke="#64748b" stroke-width="1.5" marker-end="url(#arw)"/>
+
+  <polygon points="475,630 615,596 755,630 615,664" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="615" y="634" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e3a8a" textLength="240" lengthAdjust="spacingAndGlyphs">DE_IsNoMultiClick(uxLastValue) ?</text>
+  <line x1="755" y1="630" x2="763" y2="630" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arwG)"/>
+  <text x="748" y="622" text-anchor="end" font-size="10.5" fill="#64748b">是</text>
+
+  <rect x="767" y="520" width="122" height="72" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="773" y="537" font-size="10" font-weight="bold" fill="#166534">① 到 usLongTime</text>
+  <text x="773" y="553" font-size="10" fill="#166534">uxNotifyValue =</text>
+  <text x="773" y="568" font-size="10" fill="#166534">uxCurVal</text>
+  <text x="773" y="583" font-size="10" fill="#166534">上报 Long</text>
+
+  <rect x="767" y="600" width="122" height="104" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="773" y="617" font-size="10" font-weight="bold" fill="#166534">② 到 longTime +</text>
+  <text x="773" y="632" font-size="10" fill="#166534">   ucHoldTime</text>
+  <text x="773" y="648" font-size="10" fill="#166534">usPressCnt =</text>
+  <text x="773" y="663" font-size="10" fill="#166534">   usLongTime</text>
+  <text x="773" y="680" font-size="10" fill="#166534">上报 Hold（此后</text>
+  <text x="773" y="695" font-size="10" fill="#166534">周期重复）</text>
+
+  <line x1="615" y1="664" x2="615" y2="690" stroke="#64748b" stroke-width="1.5" marker-end="url(#arw)"/>
+  <text x="623" y="684" font-size="10.5" fill="#64748b">否</text>
+  <rect x="475" y="692" width="280" height="94" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="483" y="709" font-size="10.5" fill="#334155">否：支持多击的键（含未开宏的组合键）</text>
+  <text x="483" y="725" font-size="10.5" fill="#334155">usPressCnt == usLongTime 时：</text>
+  <text x="483" y="741" font-size="10.5" fill="#334155">  ucMultiClickEvent |= 1 &lt;&lt; (ucClickCnt-1)</text>
+  <text x="483" y="757" font-size="10.5" fill="#334155">  若 ucClickCnt == 1：立即上报 Long，</text>
+  <text x="483" y="773" font-size="10.5" fill="#334155">  设 uxLastValue 后 return（不清计数）</text>
+</svg>
